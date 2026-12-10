@@ -1,0 +1,41 @@
+Intel(R) Parallel Studio XE 2020 Update 2 for Linux*
+Copyright 2009-2020 Intel Corporation.
+================ VALUE = 10^7 ================
+=== Ejecutando reducción con value = 10,000,000 ===
+Time taken by reduction operation: 0.5887777805328369 seconds
+553 ms ± 16.3 μs per loop (mean ± std. dev. of 2 runs, 1 loop each)
+
+ 	 Computing the sum of numbers in the range [0, value): 49999995000000
+
+Lista con el bucle for): 0.399596 s | Resultado: 49999995000000
+426 ms ± 25.8 ms per loop (mean ± std. dev. of 2 runs, 1 loop each)
+Lista con la función sum): 0.077915 s | Resultado: 49999995000000
+78.6 ms ± 894 μs per loop (mean ± std. dev. of 2 runs, 10 loops each)
+NumPy con el bucle for): 0.940612 s | Resultado: 49999995000000
+881 ms ± 7.04 ms per loop (mean ± std. dev. of 2 runs, 1 loop each)
+NumPy (np.sum): 0.006875 s | Resultado: 49999995000000
+6.25 ms ± 703 ns per loop (mean ± std. dev. of 2 runs, 100 loops each)
+Numba @njit (bucle for): 0.006566 s | Resultado: 49999995000000
+6.38 ms ± 968 ns per loop (mean ± std. dev. of 2 runs, 100 loops each)
+Numba @njit (np.sum): 0.005955 s | Resultado: 49999995000000
+5.88 ms ± 1.27 μs per loop (mean ± std. dev. of 2 runs, 100 loops each)
+
+================ VALUE = 10^8 ================
+=== Ejecutando reducción con value = 100,000,000 ===
+Time taken by reduction operation: 5.27964448928833 seconds
+5.47 s ± 176 ms per loop (mean ± std. dev. of 2 runs, 1 loop each)
+
+ 	 Computing the sum of numbers in the range [0, value): 4999999950000000
+
+Lista con el bucle for): 3.896652 s | Resultado: 4999999950000000
+3.87 s ± 27 ms per loop (mean ± std. dev. of 2 runs, 1 loop each)
+Lista con la función sum): 0.832359 s | Resultado: 4999999950000000
+777 ms ± 19.8 μs per loop (mean ± std. dev. of 2 runs, 1 loop each)
+NumPy con el bucle for): 10.024519 s | Resultado: 4999999950000000
+9.36 s ± 25.7 ms per loop (mean ± std. dev. of 2 runs, 1 loop each)
+NumPy (np.sum): 0.064895 s | Resultado: 4999999950000000
+65.1 ms ± 4.41 μs per loop (mean ± std. dev. of 2 runs, 10 loops each)
+Numba @njit (bucle for): 0.064512 s | Resultado: 4999999950000000
+64.2 ms ± 1.6 μs per loop (mean ± std. dev. of 2 runs, 10 loops each)
+Numba @njit (np.sum): 0.065752 s | Resultado: 4999999950000000
+64 ms ± 2.73 μs per loop (mean ± std. dev. of 2 runs, 10 loops each)
