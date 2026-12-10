@@ -1,0 +1,39 @@
+Intel(R) Parallel Studio XE 2020 Update 2 for Linux*
+Copyright 2009-2020 Intel Corporation.
+================ CASO 1: K-mers (1M, k=6) | Hamming (1000 x 1000) ================
+Parámetros -> K-mers: len=1,000,000, k=6 | Hamming: N=1000, len=1000
+
+--- Benchmarking K-mer Frequency Counting (Seq length: 1,000,000, k=6) ---
+Codificación ADN -> uint8: 0.0040 s
+Plain Python: 0.2402 s
+NumPy:        0.0091 s  (Speedup: 26.36x | con codif.: 18.27x)
+Numba @njit:  0.0013 s  (Speedup: 180.51x | con codif.: 44.75x)
+Total different k-mers (k=6): 4,096
+Count GACAGG: 208 | Count ACAGGT: 223 -> Verificación OK
+
+--- Benchmarking Hamming Distance Matrix (1000 seqs x 1000 bases -> 499,500 pairs) ---
+Codificación secuencias -> uint8: 0.0035 s
+Plain Python (generator):  27.4635 s
+Plain Python (map + ne):   17.7922 s  (referencia rápida)
+NumPy (one-hot BLAS):       0.0359 s  (Speedup vs map+ne: 495.84x | vs gen: 765.36x)
+Numba (@njit uint8):        0.0965 s  (Speedup vs map+ne: 184.32x | vs gen: 284.51x)
+Verificación OK. Ejemplo D[0, 1] = 737
+
+================ CASO 2: K-mers (1M, k=10) | Hamming (1000 x 3000) ================
+Parámetros -> K-mers: len=1,000,000, k=10 | Hamming: N=1000, len=3000
+
+--- Benchmarking K-mer Frequency Counting (Seq length: 1,000,000, k=10) ---
+Codificación ADN -> uint8: 0.0039 s
+Plain Python: 0.3413 s
+NumPy:        0.0161 s  (Speedup: 21.18x | con codif.: 17.04x)
+Numba @njit:  0.0039 s  (Speedup: 88.34x | con codif.: 43.84x)
+Total different k-mers (k=10): 645,062
+Count GACAGGTACA: 2 | Count ACAGGTACAA: 4 -> Verificación OK
+
+--- Benchmarking Hamming Distance Matrix (1000 seqs x 3000 bases -> 499,500 pairs) ---
+Codificación secuencias -> uint8: 0.0121 s
+Plain Python (generator):  81.6769 s
+Plain Python (map + ne):   52.2503 s  (referencia rápida)
+NumPy (one-hot BLAS):       0.0614 s  (Speedup vs map+ne: 851.28x | vs gen: 1330.70x)
+Numba (@njit uint8):        0.2388 s  (Speedup vs map+ne: 218.79x | vs gen: 342.00x)
+Verificación OK. Ejemplo D[0, 1] = 2260
